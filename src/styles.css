@@ -1,0 +1,442 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --page: #f3f1e6;
+  --card: #fffef7;
+  --ink: #20211c;
+  --secondary: #56574e;
+  --line: #deded2;
+  --chip: #f5f5eb;
+  --lime: #c0fa46;
+  --action: var(--ink);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #171815;
+  --card: #242520;
+  --ink: #faf9ed;
+  --secondary: #ced0c4;
+  --chip: #30322b;
+  --line: #414338;
+  --action: var(--lime);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Manrope, system-ui, sans-serif;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 99px;
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+.app-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 36px) 5%;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1.6px;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transform: rotate(19deg);
+  margin-right: 10px;
+}
+.brand-mark i {
+  background: var(--ink);
+  width: 7px;
+  height: 20px;
+  border-radius: 10px;
+}
+.brand-mark i:nth-child(2) {
+  height: 30px;
+}
+.theme-toggle {
+  background: var(--card);
+  border: 1px solid var(--line);
+  height: 44px;
+  padding: 0 17px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.main-content {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 15px 14px clamp(40px, 10vh, 112px);
+}
+.profile-card {
+  width: min(100%, 556px);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 38px;
+  padding: 38px clamp(18px, 5vw, 52px) 46px;
+  text-align: center;
+  box-shadow:
+    0 22px 55px #2628110d,
+    0 5px 9px #26281106;
+}
+.jelly {
+  width: min(260px, 100%);
+  overflow: visible;
+}
+h1 {
+  font-size: clamp(32px, 8vw, 65px);
+  line-height: 1.13;
+  letter-spacing: -0.055em;
+  word-spacing: 0.08em;
+  margin: 15px 0 8px;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+.role {
+  font-size: clamp(18px, 4vw, 24px);
+  color: var(--secondary);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  word-spacing: 0.045em;
+  margin: 0;
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 35px;
+}
+li {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 14px;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+.download {
+  width: 100%;
+  background: var(--action);
+  color: var(--card);
+  font-size: 16px;
+  font-weight: 750;
+  border: none;
+  min-height: 58px;
+  padding: 12px;
+}
+.download svg {
+  color: var(--lime);
+}
+[data-theme="dark"] .download svg {
+  color: inherit;
+}
+.theme-toggle:hover {
+  border-color: var(--ink);
+}
+.download:hover {
+  background: var(--lime);
+  color: #20211c;
+  box-shadow: inset 0 0 0 2px #20211c;
+}
+.download:hover svg {
+  color: inherit;
+}
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 28px 16px;
+    border-radius: 28px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .theme-toggle {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  li {
+    font-size: 12px;
+    padding: 8px;
+  }
+  ul {
+    gap: 5px;
+    margin: 22px 0 28px;
+  }
+  .download {
+    font-size: 15px;
+  }
+  .jelly {
+    width: 210px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bounce,
+  .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .bounce {
+    animation: float 5.4s ease-in-out infinite;
+  }
+  .eyes {
+    animation: blink 5s infinite;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: scale(1.04, 0.95) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-5px) scale(0.97, 1.03) rotate(3deg);
+  }
+}
+@keyframes blink {
+  0%,
+  45%,
+  49%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* The default page stays visible without motion support. */
+.curtain {
+  display: none;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    animation: revealEnd 1.5s both;
+  }
+  .curtain::before,
+  .curtain::after {
+    content: "";
+    position: absolute;
+    inset: 0 49.9% 0 0;
+    background: var(--page);
+    animation: part 0.68s 0.51s cubic-bezier(0.76, 0, 0.15, 1) both;
+  }
+  .curtain::after {
+    inset: 0 0 0 49.9%;
+    --travel: 101%;
+  }
+  .curtain span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.95em;
+    aspect-ratio: 1;
+    border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+    background: var(--lime);
+    color: #20211c;
+    font:
+      800 clamp(60px, 10vw, 110px)/1 Manrope,
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.09em;
+    padding-right: 0.09em;
+    animation: stamp 0.72s cubic-bezier(0.22, 0.78, 0.24, 1) both;
+  }
+  .curtain ~ main .profile-card > :not([role="status"]) {
+    animation: arrival 0.44s var(--start, 0.7s) cubic-bezier(0.2, 0.75, 0.25, 1)
+      backwards;
+  }
+  .profile-card h1 {
+    --start: 0.8s;
+  }
+  .profile-card .role {
+    --start: 0.88s;
+  }
+  .curtain ~ main .profile-card > ul {
+    animation: none;
+  }
+  .curtain ~ main li {
+    animation: arrival 0.36s 0.94s ease-out backwards;
+  }
+  .curtain ~ main li:nth-child(2) {
+    animation-delay: 1s;
+  }
+  .curtain ~ main li:nth-child(3) {
+    animation-delay: 1.06s;
+  }
+  .profile-card .download {
+    --start: 1.04s;
+  }
+}
+@keyframes stamp {
+  from {
+    transform: scale(0.68) rotate(-18deg);
+    opacity: 0;
+  }
+  28% {
+    transform: scale(1.09, 0.91) rotate(2deg);
+    opacity: 1;
+  }
+  49% {
+    transform: scale(0.97, 1.05) rotate(3deg);
+    opacity: 1;
+  }
+  72% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.8, 1.1);
+    opacity: 0;
+  }
+}
+@keyframes part {
+  to {
+    transform: translateX(var(--travel, -101%));
+  }
+}
+@keyframes arrival {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes revealEnd {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Independent translate and scale keep input feedback separate from arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  .bounce {
+    transition: translate 0.32s ease-out;
+  }
+  .petals {
+    animation: ripple 8s ease-in-out infinite alternate;
+  }
+  button,
+  .profile-card li {
+    transition:
+      scale 0.42s cubic-bezier(0.2, 1.85, 0.35, 1),
+      translate 0.32s ease-out;
+  }
+  button:active,
+  .profile-card li:active {
+    scale: 0.96 0.91;
+    transition-duration: 75ms;
+    transition-timing-function: ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .profile-card li:hover:not(:active) {
+      scale: 1.045 1.08;
+      translate: 0 -2px;
+    }
+    button:hover:not(:active) {
+      translate: 0 -2px;
+    }
+  }
+}
+/* Interpolate only the small outline, leaving the face undistorted. */
+@keyframes ripple {
+  50% {
+    d: path(
+      "M91 46C70 12 131-10 145 31C176 4 210 28 180 62C218 60 214 117 172 108C182 154 125 157 122 122C94 150 48 127 83 94C46 88 42 34 91 46Z"
+    );
+  }
+  to {
+    d: path(
+      "M91 46C83 3 141-4 145 31C165-6 219 41 180 62C229 73 202 127 172 108C194 143 135 163 122 122C103 161 55 115 83 94C38 103 51 41 91 46Z"
+    );
+  }
+}
+
+[role="status"] {
+  font-size: 13px;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+[role="status"]:not(:empty) {
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .profile-card,
+  li,
+  button,
+  .role {
+    transition-property:
+      background-color, color, border-color, scale, translate;
+    transition-duration: 0.22s, 0.22s, 0.22s, 0.42s, 0.32s;
+    transition-timing-function:
+      ease, ease, ease, cubic-bezier(0.2, 1.85, 0.35, 1), ease-out;
+  }
+  .theme-toggle svg {
+    animation: turn 0.32s ease-out;
+  }
+}
+@keyframes turn {
+  from {
+    transform: rotate(-55deg) scale(0.72);
+    opacity: 0.45;
+  }
+}
+@media (max-width: 360px) {
+  .theme-toggle {
+    font-size: 12px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .main-content {
+    padding-block: 8px 18px;
+  }
+  .jelly {
+    width: 170px;
+  }
+  .profile-card {
+    padding-block: 20px;
+  }
+}

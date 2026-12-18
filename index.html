@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Jellyfolio | Developer profile</title>
+    <meta
+      name="description"
+      content="Explore technical skills and download a digital developer contact card."
+    />
+    <script>
+      let preference;
+      try {
+        preference = localStorage.getItem("jellyfolio-theme");
+      } catch {}
+      const root = document.documentElement;
+      root.dataset.theme = ["light", "dark"].includes(preference)
+        ? preference
+        : matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      root.style.colorScheme = root.dataset.theme;
+    </script>
+    <style>
+      html {
+        background: #f3f1e6;
+      }
+      html[data-theme="dark"] {
+        background: #171815;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
